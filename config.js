@@ -7,7 +7,7 @@ window.CINDERILLION = {
   launchDate: "2026-12-24",
   // Your site's address once it's live (for example "https://cinderillion.com/"). Shared results link here.
   // Leave it empty to link to whatever address the page was opened from.
-  siteUrl: "",
+  siteUrl: "https://lukemiller4321.github.io/cinderillion/",
   supabaseUrl: "",
   supabaseAnonKey: ""
 };
