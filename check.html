@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cinderillion prompt check</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:0;padding:24px max(5vw,16px);font:16px/1.5 system-ui,sans-serif;max-width:900px}
+h1{font-size:28px;margin:0 0 4px}
+.ok{color:#1d7a3a}.bad{color:#c0261b}.warn{color:#9a6400}
+li{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:6px 8px;border-bottom:1px solid #8884}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<h1>Prompt check</h1>
+<p>Checks prompts.json for mistakes before you push it live. Reload this page after each edit.</p>
+<div id="out">Loading prompts.json…</div>
+<script src="config.js"></script>
+<script src="pool.js"></script>
+<script src="daily.js"></script>
+<script>
+{
+const N=7;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Same answer matching as the game (keep in step with index.html).
+const norm=s=>' '+s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/[.'’]/g,'').replace(/[^a-z0-9]+/g,' ')+' ';
+const key=s=>norm(s).replace(/(.) st $/,'$1 state ').replace(/ saint /g,' st ').replace(/ (the|university|univ|of|jr|ii|iii) /g,' ').replace(/ (the|university|univ|of|jr|ii|iii) /g,' ').replace(/ /g,'');
+// Dates work like the game's: a new day starts at midnight Eastern.
+const addD=(s,n)=>{const [a,b,c]=s.split('-').map(Number);return new Date(Date.UTC(a,b-1,c+n)).toISOString().slice(0,10)};
+const etToday=()=>{const f=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return `${f.year}-${f.month}-${f.day}`};
+const out=document.getElementById('out');
+fetch('prompts.json',{cache:'no-cache'}).then(r=>r.text()).then(async txt=>{
+  const errs=[],warns=[];
+  let d;
+  try{d=JSON.parse(txt)}catch(e){out.innerHTML=`<p class="bad">prompts.json is not valid JSON: ${esc(e.message)}</p><p>Look for a missing comma or quote near that position.</p>`;return}
+  const P=Array.isArray(d.prompts)?d.prompts:(errs.push('"prompts" must be a list.'),[]);
+  // Prompts with a "pool" get their answers from a data table, built the same way the game does.
+  try{
+    const pools=await loadPools(P.filter(p=>p&&p.id));
+    // Draft rows name a player in "n"; two players can share a name, so only schools must be unique.
+    for(const name in pools){const seen=new Set(),nm=s=>s&&(name==='draft'?s.n:s.name);pools[name].forEach((s,i)=>{if(!s||typeof nm(s)!=='string'||!nm(s).trim())errs.push(`data/${name}.json, row ${i+1}: needs a name.`);else if(name!=='draft'&&seen.has(s.name))errs.push(`data/${name}.json: "${s.name}" is listed twice.`);else seen.add(nm(s))})}
+    errs.push(...expandPools(P.filter(p=>p&&p.id),pools));
+  }catch(e){errs.push(`Couldn't load a data table: ${e.message}`)}
+  const ids=new Set();
+  P.forEach((p,n)=>{
+    const at=`Prompt ${n+1}${p&&p.id?' ('+p.id+')':''}`;
+    if(!p||typeof p.id!=='string'||!/^[a-z0-9-]{1,40}$/.test(p.id))errs.push(`${at}: id must be 1–40 lowercase letters, digits or hyphens.`);
+    else if(ids.has(p.id))errs.push(`${at}: id is used twice.`);else ids.add(p.id);
+    if(!p||typeof p.q!=='string'||p.q.length<10)errs.push(`${at}: q (the question) is missing or too short.`);
+    if(!p||!Array.isArray(p.a)||!p.a.length){errs.push(`${at}: a (the answers) is missing.`);return}
+    if(p.pool&&!p.a.length){errs.push(`${at}: its "where" matches no rows in data/${p.pool}.json.`);return}
+    if(p.a.length<15&&p.cat!=='deep')warns.push(`${at}: only ${p.a.length} answers. Aim for 15 or more so there are rare answers to find, or tag it "cat": "deep" (at most one deep prompt a day).`);
+    const seen={};
+    p.a.forEach((x,i)=>{
+      if(!Array.isArray(x)||typeof x[0]!=='string'||!x[0].trim()||typeof x[1]!=='number'||!(x[1]>0)||(x[2]!==undefined&&typeof x[2]!=='string')){errs.push(`${at}, answer ${i+1}: must look like ["Name", 5, "alias|alias"].`);return}
+      if(x[0].length>80)errs.push(`${at}: "${x[0]}" is longer than 80 characters.`);
+      for(const k of [x[0],...(x[2]||'').split('|').filter(Boolean)].map(key)){
+        if(seen[k]&&seen[k]!==x[0])errs.push(`${at}: "${x[0]}" and "${seen[k]}" share the spelling "${k}", so one can never be matched.`);
+        seen[k]=x[0];
+      }
+    });
+    for(const k in p.near||{})if(seen[key(k)])errs.push(`${at}: near-miss "${k}" is also a correct answer.`);
+    const names=p.a.map(x=>Array.isArray(x)?x[0]:'');
+    for(const f of ['pick','sleeper']){
+      if(p[f]===undefined)warns.push(`${at}: has no ${f}.`);
+      else if(!names.includes(p[f]))errs.push(`${at}: ${f} "${p[f]}" must exactly match one of its answer names.`);
+    }
+    if(p.pick&&p.pick===p.sleeper)errs.push(`${at}: pick and sleeper are the same answer.`);
+  });
+  const S=d.schedule||{};
+  for(const day in S){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(day)){errs.push(`Schedule: "${day}" is not a YYYY-MM-DD date.`);continue}
+    const list=S[day];
+    if(!Array.isArray(list)){errs.push(`Schedule ${day}: must be a list of prompt ids.`);continue}
+    if(list.length!==N)warns.push(`Schedule ${day}: has ${list.length} prompts. Missing ones are filled from the bank; extras are ignored.`);
+    if(new Set(list).size!==list.length)errs.push(`Schedule ${day}: lists a prompt twice.`);
+    list.forEach(id=>{if(!ids.has(id))errs.push(`Schedule ${day}: "${id}" is not a prompt id.`)});
+    const cs={};list.forEach(id=>{const c=P.find(p=>p&&p.id===id)?.cat;if(c)cs[c]=(cs[c]||0)+1});
+    for(const c in cs)if(cs[c]>1)warns.push(`Schedule ${day}: has ${cs[c]} "${c}" prompts. Automatic days use at most one.`);
+  }
+  if(P.length<N)errs.push(`The bank needs at least ${N} prompts; it has ${P.length}.`);
+  const days=[...Array(14)].map((_,i)=>addD(etToday(),i));
+  const plain=days.filter(x=>!S[x]).length;
+  // The same playable prompts, in the same order, that the game picks daily sets from.
+  const playable=P.filter(p=>p&&p.id&&p.q&&Array.isArray(p.a)&&p.a.length);
+  const setFor=x=>dailySet(playable,S,x,N);
+  // Past days since launch that aren't in the schedule. Their sets come from the bank, so adding,
+  // removing or reordering prompts would change them, and the archive would no longer match what people played.
+  const launch=(window.CINDERILLION||{}).launchDate||'2026-12-18';
+  const past=[];for(let t=launch;t<=etToday();t=addD(t,1))if(!S[t])past.push(t);
+  if(past.length)warns.push(`${past.length} day${past.length>1?'s':''} since launch (${launch}) ${past.length>1?'are':'is'} not frozen. Freeze them below before you add, remove or reorder prompts.`);
+  out.innerHTML=(errs.length?`<h2 class="bad">${errs.length} problem${errs.length>1?'s':''} to fix</h2><ul>${errs.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>`:`<h2 class="ok">No problems found</h2>`)
+   +(warns.length?`<h2 class="warn">${warns.length} warning${warns.length>1?'s':''}</h2><ul>${warns.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>`:'')
+   +`<h2>Bank</h2><p>${P.length} prompts, ${P.reduce((s,p)=>s+(p.a?.length||0),0)} answers. By category: ${esc(Object.entries(P.reduce((m,p)=>(m[p?.cat||'no category']=(m[p?.cat||'no category']||0)+1,m),{})).map(([c,n])=>c+' '+n).join(', '))}. A daily set uses at most one prompt from each category. Unscheduled days draw ${N} at random from the bank, so with fewer than about ${N*30} prompts, players will see repeats within a month.</p>`
+   +`<h2>Freeze past days</h2>`+(past.length
+     ?`<p>${past.length} past day${past.length>1?'s':''} (${past[0]} to ${past[past.length-1]}) get${past.length>1?'':'s'} ${N} prompts picked from the bank. Freezing writes those sets into the schedule, so the archive keeps showing what people actually played. Do it <b>before</b> you add, remove or reorder prompts.</p><p><button id="freeze">Download prompts.json with past days frozen</button></p><p>Then replace prompts.json in the project folder with the downloaded file and reload this page.</p>`
+     :`<p class="ok">Every day since launch (${launch}) is in the schedule, so the archive is safe to keep adding prompts.</p>`)
+   +`<h2>Next 14 days</h2><p>${plain} of them have no schedule entry and get a set picked automatically from the bank.</p><div class="scroll"><table><tr><th>Date</th><th>Source</th><th>Prompts</th></tr>${days.map(x=>`<tr><td>${x}</td><td>${S[x]?'schedule':'automatic'}</td><td>${esc(setFor(x).join(', '))}</td></tr>`).join('')}</table></div>`;
+  const fz=document.getElementById('freeze');
+  if(fz)fz.onclick=()=>{
+    const fresh=JSON.parse(txt),sched={...(fresh.schedule||{})};
+    past.forEach(x=>{sched[x]=setFor(x)});
+    fresh.schedule=Object.fromEntries(Object.entries(sched).sort(([a],[b])=>a<b?-1:1));
+    const url=URL.createObjectURL(new Blob([JSON.stringify(fresh,null,2)+'\n'],{type:'application/json'}));
+    const a=Object.assign(document.createElement('a'),{href:url,download:'prompts.json'});document.body.append(a);a.click();a.remove();
+  };
+}).catch(e=>{out.innerHTML=`<p class="bad">Couldn't load prompts.json (${esc(e.message)}). Open this page through Live Server, not as a file.</p>`});
+}
+</script>
+</body>
+</html>

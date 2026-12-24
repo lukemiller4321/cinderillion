@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinderillion: college hoops trivia</title>
+<meta name="claude:search" content="A daily college basketball trivia game where rare correct answers score the most. Players get seven prompts a day with a 25-second shot clock, name schools, coaches or players, and climb a tournament bracket with their score. Styled like a hardwood court and arena scoreboard. A rare-answer quiz in the style of daily word and trivia games.">
+
+<meta name="description" content="Cinderillion is a daily college basketball trivia game where correct answers that few other players gave score the most points. Each day brings seven open-ended prompts about title-game runners-up, giant-killing seeds, one-title coaches, award winners, NBA draft picks and tournament droughts, with a 25-second shot clock per answer. It looks like an arena scoreboard on a hardwood court. Similar to rare-answer trivia and Pointless-style quiz games.">
+<!-- Link previews in texts and social posts. Once the site has its own address, make og:image a full
+     address (https://your-site/og.jpg) and add og:url: some apps ignore a relative image. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cinderillion">
+<meta property="og:title" content="Cinderillion: daily college hoops trivia">
+<meta property="og:description" content="Seven prompts a day, 25 seconds each. Name the school, coach or player nobody else thinks of. The obvious answer gets you nothing.">
+<meta property="og:image" content="og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cinderillion: daily college hoops trivia, with a half court and a basketball">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#22160d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Graduate&family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e4bd85,#22160d);--plank:light-dark(#d8ac6f,#2b1c10);--ink:light-dark(#1d140c,#f4e7d4);--soft:light-dark(#5a4430,#c7b192);--line:light-dark(#fffaf0,#cdb998);--paint:#b8321f;--or:#f26b1d;--board:#141210;--bink:#f6efe4;--dim:#a99c8c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg) repeating-linear-gradient(90deg,transparent 0 46px,var(--plank) 46px 48px);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+h1{font:400 clamp(40px,7vw,64px)/1.05 Graduate,Georgia,serif;margin:0;color:var(--ink)}
+header p{font-size:18px;margin:12px 0 0;max-width:30em;color:var(--soft)}
+header svg{width:100%;height:auto;max-height:240px}
+@media(max-width:640px){header .wrap{grid-template-columns:1fr}header svg{max-height:150px}}
+.board{background:var(--board);color:var(--bink);border-radius:18px;padding:clamp(18px,3.5vw,36px);box-shadow:0 18px 0 -6px rgba(0,0,0,.25),inset 0 0 0 3px #2a2622}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font:700 15px/1.2 "Barlow Condensed",sans-serif;color:var(--dim)}
+.top b{display:block;font-size:30px;color:var(--or);font-variant-numeric:tabular-nums}
+.clock{font:700 56px/1 "Barlow Condensed",sans-serif;color:var(--or);background:#000;border-radius:10px;padding:6px 16px;min-width:2.4em;text-align:center;font-variant-numeric:tabular-nums;text-shadow:0 0 12px rgba(242,107,29,.5)}
+.clock.low{color:#ff3b2a}
+.q{font:700 clamp(24px,3.6vw,34px)/1.15 Barlow,sans-serif;margin:24px 0 6px}
+.hint{color:var(--dim);margin:0 0 20px}
+.fix{margin:12px 0 0;color:var(--bink)}.fix b{color:var(--or)}
+button.link{background:none;border:0;padding:0 4px;min-height:44px;color:var(--or);text-decoration:underline;font:inherit;font-weight:700}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1 1 240px;font:600 18px Barlow,sans-serif;padding:12px 16px;min-height:52px;border-radius:10px;border:2px solid #3a342e;background:#1f1c19;color:var(--bink)}
+input:focus{outline:none;border-color:var(--or)}
+button{font:700 17px Barlow,sans-serif;min-height:48px;padding:10px 22px;border-radius:10px;border:0;background:var(--or);color:#1a0d04;cursor:pointer}
+button.ghost{background:transparent;color:var(--bink);border:2px solid #3a342e}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.verdict{font:700 clamp(22px,3vw,28px)/1.2 Barlow,sans-serif;margin:20px 0 4px}
+.verdict.hit{color:var(--or)}.verdict.miss{color:#ff7d6b}
+.note{color:var(--dim);margin:0}
+.list{margin-top:18px;max-height:330px;overflow:auto;padding-right:6px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:10px;align-items:center;padding:4px 0;font-size:15px}
+.bar span{position:relative;padding:4px 8px;border-radius:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bar span i{position:absolute;inset:0 auto 0 0;background:#2e2925;z-index:0;border-radius:6px}
+.bar span em{position:relative;font-style:normal}
+.bar.you span i{background:var(--or)}.bar.you span{color:#1a0d04;font-weight:700}
+.bar small{text-align:right;color:var(--dim);font-variant-numeric:tabular-nums}
+.big{font:700 clamp(64px,12vw,112px)/1 "Barlow Condensed",sans-serif;color:var(--or);margin:10px 0 0}
+.sum{margin-top:20px;display:grid;gap:6px}
+.sum div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:8px 0;border-top:1px solid #2e2925}
+.sum b{color:var(--or);font-variant-numeric:tabular-nums}
+.sum span small{display:block;color:var(--dim)}
+footer{font-size:14px;color:var(--soft)}
+.stat{margin:14px 4px 0;font-size:14px;color:var(--soft)}
+.run{margin:16px 0 0}
+.segs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.segs i{height:8px;border-radius:4px;background:#2e2925}
+.segs i.on{background:var(--or)}.segs i.now{box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.run p{margin:6px 0 0;font-size:14px;color:var(--dim)}.run b{color:var(--bink)}
+.rules{margin:14px 0 22px;padding-left:20px;display:grid;gap:6px}
+.fix.miss{color:#ff9d8f}
+.tries{color:var(--dim);margin:8px 0 0;font-size:15px}
+.tag{font-size:12px;margin-left:8px;padding:1px 7px;border-radius:999px;background:#3a2f22;color:var(--or)}
+.bar.you .tag{background:#1a0d04}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.trip{position:relative;height:230px;overflow:hidden;margin:16px 0;border-radius:10px;background:repeating-linear-gradient(90deg,#2b1e13 0 38px,#30221a 38px 76px)}
+.trip.gone{display:none}
+.lane{position:absolute;inset:0 0 auto;will-change:transform}
+.mark{position:absolute;left:0;right:0;border-top:2px dashed rgba(240,228,210,.3);display:flex;justify-content:space-between;padding:4px 12px;font:600 14px 'Barlow Condensed',sans-serif;color:var(--dim)}
+.mark.past{border-top-color:var(--or);color:var(--bink)}
+.ans-tag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:80%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--or);color:#1a0d04;font:700 19px 'Barlow Condensed',sans-serif;padding:6px 16px;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.ft{position:absolute;left:12px;bottom:10px;z-index:2;font:600 14px 'Barlow Condensed',sans-serif;color:var(--dim)}.ft b{font-size:28px;color:var(--bink)}
+.shotcard{display:none;text-align:center;margin:22px 0 10px}.shotcard.in{display:block}
+.tier{font-family:Graduate,serif;font-size:clamp(34px,8vw,52px);line-height:1.05;color:var(--or)}
+.said{font-size:20px;margin:8px 0 0;color:var(--bink)}
+.gain{font:700 22px 'Barlow Condensed',sans-serif;color:var(--or);margin:4px 0 0}.gain b{color:var(--bink)}
+.flav{color:var(--dim);margin:6px 0 0}
+.after{opacity:0}.after.in{opacity:1}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.06)}100%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){.shotcard.in{animation:pop .5s ease-out}.after{transition:opacity .4s .2s}}
+.streak{margin:0 0 18px;font:700 19px Barlow,sans-serif;color:var(--or)}.streak.dim{color:var(--dim);font-weight:600;font-size:16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:20px}
+.tile{background:#1f1c19;border-radius:10px;padding:12px 14px}.tile b{display:block;font:700 36px/1.1 "Barlow Condensed",sans-serif;color:var(--or);font-variant-numeric:tabular-nums}.tile small{color:var(--dim);font-size:14px}
+.sub{font:700 20px Barlow,sans-serif;margin:24px 0 10px}
+.dist{display:grid;gap:6px}.dist div{display:grid;grid-template-columns:110px minmax(0,1fr) 36px;gap:10px;align-items:center;font-size:15px}
+.dist .track{height:18px;border-radius:5px;background:#24201c;overflow:hidden}.dist .track i{display:block;height:100%;background:#4a3f35;border-radius:5px}
+.dist .last .track i{background:var(--or)}.dist b{text-align:right;font-variant-numeric:tabular-nums}
+.rare{background:#1f1c19;border-radius:10px;padding:14px 16px}.rare .said{margin:0}
+.arch{display:grid;margin-top:8px;max-height:420px;overflow:auto}.arch div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:8px 0;border-top:1px solid #2e2925}
+.arch small{display:block;color:var(--dim)}.ascore{color:var(--bink);font-variant-numeric:tabular-nums}.ascore.dim{color:var(--dim)}
+@media(max-width:480px){.arch div{grid-template-columns:minmax(0,1fr) auto}.ascore{grid-column:1;grid-row:2}}
+@media(prefers-reduced-motion:no-preference){.bar span i{transition:width .6s ease-out}input.shake{animation:shake .25s}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div>
+    <h1>Cinderillion</h1>
+    <p>College hoops trivia where the obvious answer gets you nothing. Name the school, coach or player nobody else thinks of.</p>
+  </div>
+  <svg viewBox="0 0 400 250" role="img" aria-label="Half court with a basketball">
+    <defs>
+      <radialGradient id="bg1" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ff9a4d"/><stop offset="1" stop-color="#c84c0c"/></radialGradient>
+    </defs>
+    <rect x="130" y="0" width="140" height="170" fill="var(--paint)"/>
+    <g fill="none" stroke="var(--line)" stroke-width="4">
+      <rect x="130" y="0" width="140" height="170"/>
+      <circle cx="200" cy="170" r="56"/>
+      <path d="M20 0v70a180 180 0 0 0 360 0V0"/>
+      <path d="M0 248h400"/>
+    </g>
+    <rect x="165" y="8" width="70" height="6" fill="var(--line)"/>
+    <circle cx="200" cy="28" r="14" fill="none" stroke="var(--or)" stroke-width="4"/>
+    <ellipse cx="318" cy="222" rx="40" ry="9" fill="rgba(0,0,0,.25)"/>
+    <circle cx="310" cy="178" r="42" fill="url(#bg1)"/>
+    <g fill="none" stroke="#3b1a06" stroke-width="3">
+      <path d="M268 178h84M310 136v84"/>
+      <path d="M280 148a52 52 0 0 1 0 60M340 148a52 52 0 0 0 0 60"/>
+    </g>
+  </svg>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap"><section class="board" id="game" aria-live="polite"></section><p id="stat" class="stat"></p></div></main>
+
+<footer class="band"><div class="wrap">Typos, nicknames and abbreviations like UNC, Zags or just a last name count. Rarity counts the correct answers everyone gives each day. Answer lists cover results through the 2025 season.</div></footer>
+
+<script src="config.js"></script>
+<script src="pool.js"></script>
+<script src="daily.js"></script>
+<script>
+{
+const N=7,SEC=25,K=5;
+const cfg=window.CINDERILLION||{};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>' '+s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/[.'’]/g,'').replace(/[^a-z0-9]+/g,' ')+' ';
+const key=s=>norm(s).replace(/(.) st $/,'$1 state ').replace(/ saint /g,' st ').replace(/ (the|university|univ|of|jr|ii|iii) /g,' ').replace(/ (the|university|univ|of|jr|ii|iii) /g,' ').replace(/ /g,'');
+const lev=(a,b)=>{const m=a.length,n=b.length;let d=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){let p=d[0];d[0]=i;for(let j=1;j<=n;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[n]};
+const last=name=>{const w=norm(name).replace(/ (jr|ii|iii) /g,' ').trim().split(' ');return w[w.length-1]};
+
+let P=[],BY={},SCHED={};
+function prep(p){
+  // A last name alone counts only when no other answer or near miss shares it.
+  const sur={};[...p.a.map(x=>x[0]),...(p.ppl?Object.keys(p.near||{}):[])].forEach(x=>{const s=last(x);sur[s]=(sur[s]||0)+1});
+  p.total=p.a.reduce((s,x)=>s+x[1],0);
+  p.keys=p.a.map(x=>{const k=[key(x[0]),...String(x[2]||'').split('|').filter(Boolean).map(key)];if(p.ppl&&sur[last(x[0])]===1)k.push(last(x[0]));return k});
+  p.nk={};for(const k in p.near||{})p.nk[key(k)]=p.near[k];
+}
+// Spelling dictionary built from every answer in the bank, not just the current prompt,
+// so a correction never gives away whether an answer is right for this prompt.
+let KNOWN=new Set(),SPELL=[];
+function buildSpell(){
+  const sur={};P.forEach(p=>{if(p.ppl)p.a.forEach(x=>{const s=last(x[0]);(sur[s]??=new Set()).add(x[0])})});
+  const m=new Map();
+  const put=(k,name)=>{if(!k)return;KNOWN.add(k);if(k.length<4)return;if(!m.has(k))m.set(k,new Set());m.get(k).add(name)};
+  P.forEach(p=>{p.a.forEach(x=>{put(key(x[0]),x[0]);String(x[2]||'').split('|').filter(Boolean).forEach(al=>put(key(al),x[0]))});for(const k in p.near||{})put(key(k),k)});
+  for(const s in sur)if(sur[s].size===1)put(s,[...sur[s]][0]);
+  SPELL=[...m].map(([k,names])=>[k,names]);
+}
+// The corrected spelling for a typo, or null when the text is already a known spelling,
+// nothing is close enough, or two different names are equally close.
+function suggest(raw){
+  const k=key(raw);if(!k||KNOWN.has(k))return null;
+  const tol=k.length>=10?2:k.length>=5?1:0;if(!tol)return null;
+  let bd=99,hits=new Set();
+  for(const [x,names] of SPELL){if(Math.abs(x.length-k.length)>tol)continue;const d=lev(k,x);if(d<bd){bd=d;hits=new Set(names)}else if(d===bd)names.forEach(n=>hits.add(n))}
+  return bd<=tol&&hits.size===1?[...hits][0]:null;
+}
+const match=(p,raw)=>{const k=key(raw);if(!k)return -1;let i=p.keys.findIndex(ks=>ks.includes(k));if(i>=0)return i;
+  if(p.nk[k])return -1; // a real answer to something else: never fuzzy-match it onto this list
+  const tol=k.length>=10?2:k.length>=5?1:0;if(!tol)return -1;let best=-1,bd=99;
+  p.keys.forEach((ks,j)=>ks.forEach(x=>{if(x.length<4)return;const d=lev(k,x);if(d<bd){bd=d;best=j}}));return bd<=tol?best:-1};
+
+// Rarity. T[promptId][answerName] = how many players gave that answer today.
+// Until a prompt has many answers, K virtual players spread by the estimates fill in.
+let T={},players=0,live=false;
+const shares=p=>{const c=T[p.id]||{};const C=p.a.reduce((s,x)=>s+(c[x[0]]||0),0);return{C,c,s:p.a.map(x=>((c[x[0]]||0)+K*x[1]/p.total)/(C+K))}};
+const pts=(p,i)=>{const{s}=shares(p),m=Math.max(...s);return Math.max(5,Math.round(100*(1-.92*s[i]/m)))};
+const fmt=v=>v<1?'<1%':Math.round(v)+'%';
+
+// Everyone gets a new game at the same moment: midnight Eastern, wherever they are.
+const ZONE='America/New_York';
+const today=()=>{const f=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:ZONE,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return `${f.year}-${f.month}-${f.day}`};
+// Each day's prompts come from daily.js, which check.html shares, so both pick the same set.
+const shuffle=shuffleIds;
+const pick=(first,order)=>pickSet(BY,first,order,N);
+const daily=date=>dailySet(P,SCHED,date,N);
+const addDays=(date,n)=>{const [a,b,c]=date.split('-').map(Number);return new Date(Date.UTC(a,b-1,c+n)).toISOString().slice(0,10)};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const SK='cinderillion-v1-',CUR='cinderillion-current';
+
+// Streaks, stats and the archive all come from the finished-game records on this device
+// (one per date, under SK+date). Nothing extra is stored, so they can't drift out of step.
+function records(){
+  const out=[];
+  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith(SK))continue;const r=store.get(k);if(r&&typeof r.total==='number'&&r.state)out.push({...r,date:k.slice(SK.length)})}}catch(e){}
+  return out.sort((a,b)=>a.date<b.date?-1:1);
+}
+// Each answer of a game with its prompt and name written out, so it still reads right if a prompt is edited later.
+const itemsOf=st=>(st.res||[]).map((r,k)=>{const q=BY[st.order?.[k]];return{q:q?q.q:'',ans:r.i>=0&&q?q.a[r.i][0]:'',pts:r.pts,base:r.pts-(r.pick?BONUS:0),pick:!!r.pick}});
+const itemsFor=r=>r.items||itemsOf(r.state);
+// Streaks count daily games played on their own day only: practice and archive games don't count.
+// The current streak stays alive until the end of the day after the last game.
+function streaks(recs){
+  const days=new Set(recs.filter(r=>!r.archive).map(r=>r.date));
+  let best=0,run=0,prev=null;
+  [...days].sort().forEach(d=>{run=prev&&addDays(prev,1)===d?run+1:1;best=Math.max(best,run);prev=d});
+  let cur=0,d=days.has(today())?today():addDays(today(),-1);
+  while(days.has(d)){cur++;d=addDays(d,-1)}
+  return{cur,best,todayDone:days.has(today())};
+}
+
+// Shared answers (Supabase). With no config the game runs on estimates alone.
+const API=cfg.supabaseUrl&&cfg.supabaseAnonKey?cfg.supabaseUrl.replace(/\/+$/,'')+'/rest/v1':null;
+// Older "anon" keys are JWTs and also go in Authorization; newer "publishable" keys go in apikey only.
+const H=API?{apikey:cfg.supabaseAnonKey,'Content-Type':'application/json',...(cfg.supabaseAnonKey.startsWith('eyJ')?{Authorization:'Bearer '+cfg.supabaseAnonKey}:{})}:null;
+const device=(()=>{let d=null;try{d=localStorage.getItem('cinderillion-device')}catch(e){}if(!d){d=crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now();try{localStorage.setItem('cinderillion-device',d)}catch(e){}}return d})();
+async function loadTally(date){
+  if(!API)return;
+  try{
+    const r=await fetch(API+'/rpc/tally',{method:'POST',headers:H,body:JSON.stringify({day:date})});
+    if(!r.ok)throw new Error(r.status);
+    const t={},per={};
+    for(const row of await r.json()){if(typeof row.prompt_id!=='string'||typeof row.answer!=='string')continue;const n=Number(row.n)||0;(t[row.prompt_id]??={})[row.answer]=n;per[row.prompt_id]=(per[row.prompt_id]||0)+n}
+    T=t;players=Math.max(0,...Object.values(per));live=true;stat();
+  }catch(e){stat("Player answers can't be reached right now, so rarity uses estimates.")}
+}
+async function save(p,name){
+  if(!API||S.practice||S.archive)return; // archive answers don't change that day's rarity
+  try{await fetch(API+'/answers?on_conflict=played_on,prompt_id,device_id',{method:'POST',headers:{...H,Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({played_on:S.date,prompt_id:p.id,answer:name,device_id:device})})}catch(e){}
+  loadTally(S.date);
+}
+const st=$('stat');
+function stat(msg){
+  st.textContent=msg||(!API?'Rarity is estimated: shared answers are not set up yet.':live?(players?`Rarity comes from ${S&&S.archive?"that day's":"today's"} ${players} player${players>1?'s':''}, plus estimates until each prompt has more answers.`:'No one has played today yet, so rarity starts from estimates.'):'Loading player answers…');
+}
+
+const g=$('game');
+let S,timer=null;
+const BONUS=25;
+// The tournament run: the total score needed to reach each round.
+const RUN=[['First Four',0],['Round of 64',60],['Round of 32',140],['Sweet 16',230],['Elite Eight',320],['Final Four',410],['Title game',500],['Champion',590]];
+const stage=t=>{let k=0;RUN.forEach(([,m],i)=>{if(t>=m)k=i});return k};
+const reached=t=>{const k=stage(t);return k===RUN.length-1?'won it all':'reached the '+RUN[k][0]};
+const runHTML=t=>{const k=stage(t),nx=RUN[k+1];
+  return `<div class="run"><div class="segs" aria-hidden="true">${RUN.map((r,i)=>`<i class="${i<=k?'on':''}${i===k?' now':''}"></i>`).join('')}</div>
+    <p><b>${RUN[k][0]}</b>${nx?` · next round: ${nx[0]} at ${nx[1]}`:' · you cut down the nets'}</p></div>`};
+// Game number: the launch date in config.js is game #1.
+const LAUNCH=cfg.launchDate||'2026-12-18';
+// The address shared results point to: config.js siteUrl once the site is live, else this page.
+const siteUrl=()=>cfg.siteUrl||location.origin+location.pathname.replace(/index\.html$/,'');
+const gameNo=date=>{const [a,b,c]=date.split('-').map(Number),[x,y,z]=LAUNCH.split('-').map(Number);const n=Math.round((Date.UTC(a,b-1,c)-Date.UTC(x,y-1,z))/864e5)+1;return n>=1?n:null};
+const dayLabel=date=>new Date((date||today())+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+const label=()=>S.practice?'Practice round':gameNo(S.date)?`Game #${gameNo(S.date)}${S.archive?' · Archive':''}`:dayLabel(S.date);
+// A new game: today's daily game, a practice round, or (given a date) a past day from the archive.
+const fresh=(practice,date)=>({phase:'intro',practice:!!practice,archive:!!date,date:date||today(),order:practice?pick([],shuffle(P.map(p=>p.id),String(Math.random()))):daily(date||today()),idx:0,res:[],tries:[],left:SEC});
+const score=()=>S.res.reduce((s,r)=>s+r.pts,0);
+const cur=()=>BY[S.order[S.idx]];
+const isPick=(p,i)=>i>=0&&p.a[i][0]===p.pick;
+const ptsFor=(p,i)=>pts(p,i)+(isPick(p,i)?BONUS:0);
+const RULES=`<ul class="rules">
+  <li>Seven prompts a day, the same for everyone.</li>
+  <li>You have ${SEC} seconds to name one correct answer. Wrong guesses don't end your turn.</li>
+  <li>Rare answers score big. Obvious ones barely count.</li>
+  <li>Each prompt hides a Cinderella pick worth ${BONUS} bonus points.</li>
+  <li>Your score carries you through the bracket. Reach ${RUN[RUN.length-1][1]} to cut down the nets.</li>
+  <li>One game a day, new at midnight Eastern. Practice rounds don't count.</li></ul>`;
+
+function stop(){clearInterval(timer);timer=null;cancelAnimationFrame(anim);clearTimeout(wait)}
+let anim=0,wait=0;
+// The reveal: the answer slides out from the rim past the court lines while a feet counter
+// ticks up, and stops at a distance set by how rare it was. Then the shot card pops in.
+// Base points (before the Cinderella bonus) set the distance.
+const TIERS=[ // [min base points, feet, shot, court line, comment]
+  [0,2,'Layup','At the rim','Chalk. Everybody had this one.'],
+  [25,15,'Mid-range','Free-throw line','A decent look, but plenty of people got there.'],
+  [45,22,'Three','Three-point line','From downtown. Most players didn\u2019t see it.'],
+  [65,30,'Deep three','Deep range','Way out there. Only a few players said it.'],
+  [85,38,'Logo shot','The logo','From the logo. Almost nobody thought of it.']];
+const tierOf=b=>TIERS.reduce((t,x)=>b>=x[0]?x:t,TIERS[0]);
+const feet=b=>{const pts=[...TIERS.map(t=>[t[0],t[1]]),[100,46]];for(let k=1;k<pts.length;k++){const[a,fa]=pts[k-1],[c,fc]=pts[k];if(b<=c)return fa+(fc-fa)*(Math.max(b,a)-a)/(c-a)}return 46};
+const PX=14; // pixels per foot on the court strip
+const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const growBars=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>g.querySelectorAll('.bar i').forEach((e,k)=>{e.style.transitionDelay=Math.min(k*40,900)+'ms';e.style.width=e.dataset.w})));
+const tripHTML=(name,b,total,pick,sleeper)=>{const t=tierOf(b);
+  return `<div class="trip" id="trip" aria-hidden="true"><div class="ft"><b id="ftn">0</b> ft</div>
+    <div class="lane" id="lane">${TIERS.map(x=>`<div class="mark" style="top:${x[1]*PX}px"><span>${x[3]}</span><span>${x[2]}${x[0]?' · '+x[0]+'+ pts':''}</span></div>`).join('')}<div class="mark" style="top:${46*PX}px"><span>Half court</span><span></span></div></div>
+    <div class="ans-tag">“${esc(name)}”</div></div>
+  <div class="shotcard" id="card" role="status"><div class="tier">${t[2]}</div><p class="said">“${esc(name)}”</p>
+    <p class="gain">+<span id="pv">${total}</span> pts · ${Math.round(feet(b))} ft${pick?` · <b>glass slipper +${BONUS}</b>`:''}</p>
+    <p class="flav">${pick?'The Cinderella pick. A true bracket-buster.':sleeper?'Everyone\u2019s sleeper pick: it feels clever, but plenty of players think of it.':t[4]}</p></div>`};
+function trip(b,total){
+  const card=$('card'),box=$('trip');if(!card)return;
+  const finish=()=>{box.classList.add('gone');card.classList.add('in');$('after').classList.add('in');
+    const pv=$('pv'),t0=performance.now(),D=reduce()?0:600;
+    const up=now=>{const t=D?Math.min(1,(now-t0)/D):1;pv.textContent=Math.round(total*t);if(t<1)anim=requestAnimationFrame(up)};
+    anim=requestAnimationFrame(up);growBars()};
+  if(reduce())return finish();
+  const ft=feet(b),lane=$('lane'),ftn=$('ftn'),H=box.clientHeight,D=900+ft*28,t0=performance.now(),marks=[...lane.children];
+  const step=now=>{const t=Math.min(1,(now-t0)/D),f=ft*(1-Math.pow(1-t,3));
+    lane.style.transform=`translateY(${H/2-f*PX}px)`;ftn.textContent=Math.round(f);
+    marks.forEach(m=>m.classList.toggle('past',parseFloat(m.style.top)<=f*PX+1));
+    if(t<1)anim=requestAnimationFrame(step);else wait=setTimeout(finish,400)};
+  anim=requestAnimationFrame(step);
+}
+// Stats and the archive open as views over the game; closing one goes back to where the game was.
+let view=null;
+const navHTML=()=>`<button class="ghost" data-go="stats">Stats</button><button class="ghost" data-go="archive">Archive</button>`;
+const bindNav=()=>g.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{view=b.dataset.go;render();g.scrollIntoView({block:'start'})});
+const streakHTML=()=>{const s=streaks(records());
+  return s.cur?`<p class="streak">🔥 ${s.cur}-day streak.${s.todayDone?'':' Play today to keep it going.'}</p>`
+    :s.best?`<p class="streak dim">Best streak: ${s.best} day${s.best>1?'s':''}. Play today to start a new one.</p>`:''};
+const toToday=()=>{S=fresh(false);view=null;loadTally(today());render()};
+function statsHTML(){
+  const recs=records(),s=streaks(recs),n=recs.length;
+  const head=`<div class="top"><span>Your stats</span><span>Saved on this device</span></div>`;
+  const back=`<div class="row"><button id="back">Back</button><button class="ghost" data-go="archive">Archive</button></div>`;
+  if(!n)return head+`<h2 class="q">No games yet.</h2><p class="hint">Finish a daily game and your stats start here.</p>`+back;
+  const avg=Math.round(recs.reduce((t,r)=>t+r.total,0)/n);
+  const best=recs.reduce((b,r)=>r.total>b.total?r:b);
+  const items=recs.flatMap(r=>itemsFor(r).map(x=>({...x,date:r.date})));
+  const rare=items.filter(x=>x.ans).sort((a,b)=>b.base-a.base||b.pts-a.pts)[0];
+  const picks=items.filter(x=>x.pick).length;
+  const dist=RUN.map(()=>0);recs.forEach(r=>dist[stage(r.total)]++);
+  const mx=Math.max(...dist),lastK=stage(recs.reduce((a,r)=>r.date>a.date?r:a).total);
+  const tile=(v,l)=>`<div class="tile"><b>${v}</b><small>${l}</small></div>`;
+  const gn=d=>gameNo(d)?'Game #'+gameNo(d):dayLabel(d);
+  return head+`<div class="tiles">${tile(n,'Games played')}${tile(avg,'Average score')}${tile(best.total,'Best score · '+esc(gn(best.date)))}${tile(s.cur,'Current streak')}${tile(s.best,'Best streak')}${tile(picks,'Cinderella picks')}</div>
+    <h3 class="sub">How far you get</h3>
+    <div class="dist">${RUN.map(([nm],k)=>`<div class="${k===lastK?'last':''}"><span>${nm}</span><span class="track"><i style="width:${mx?Math.max(dist[k]?6:0,dist[k]/mx*100):0}%"></i></span><b>${dist[k]}</b></div>`).join('')}</div>
+    ${rare?`<h3 class="sub">Your rarest answer</h3><div class="rare"><p class="said">“${esc(rare.ans)}”</p><p class="gain">${rare.base} pts${rare.pick?` · <b>Cinderella pick +${BONUS}</b>`:''} · ${esc(gn(rare.date))}</p><p class="flav">${esc(rare.q)}</p></div>`:''}
+    <p class="note" style="margin-top:16px">Archive games count toward these stats but not toward streaks. Clearing this browser's data resets them.</p>`+back;
+}
+function archiveHTML(){
+  const days=[];for(let d=addDays(today(),-1);gameNo(d);d=addDays(d,-1))days.push(d);
+  const head=`<div class="top"><span>Archive</span><span>${days.length} past game${days.length===1?'':'s'}</span></div>`;
+  const back=`<div class="row"><button id="back">Back</button><button class="ghost" data-go="stats">Stats</button></div>`;
+  if(!days.length)return head+`<h2 class="q">No past games yet.</h2><p class="hint">Every day's game lands here once the day is over, so you can play the ones you missed.</p>`+back;
+  return head+`<p class="hint" style="margin-top:16px">Play any day you missed, once. Archive games count toward your stats but not your streak.</p>
+    <div class="arch">${days.map(d=>{const rec=store.get(SK+d);
+      return `<div><span><b>Game #${gameNo(d)}</b><small>${esc(dayLabel(d))}</small></span>${rec
+        ?`<span class="ascore">${rec.total} · ${RUN[stage(rec.total)][0]}${rec.archive?' · archive':''}</span><button class="ghost" data-review="${d}">Review</button>`
+        :`<span class="ascore dim">Not played</span><button data-play="${d}">Play</button>`}</div>`}).join('')}</div>`+back;
+}
+function renderView(){
+  g.innerHTML=view==='stats'?statsHTML():archiveHTML();
+  $('back').onclick=()=>{view=null;render()};
+  bindNav();
+  g.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{const d=b.dataset.play;if(store.get(SK+d))return;S=fresh(false,d);S.phase='ask';view=null;loadTally(d);render()});
+  g.querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>{const rec=store.get(SK+b.dataset.review);if(!rec)return;S={...rec.state,items:rec.items,phase:'done'};view=null;render()});
+}
+
+function tick(){S.left=Math.max(0,S.left-.1);if(Math.round(S.left*10)%10===0)store.set(CUR,S);const c=$('clock');if(c){c.textContent=Math.ceil(S.left);c.classList.toggle('low',S.left<=5)}if(S.left<=0)submit(null)}
+
+function render(){
+  stop();
+  store.set(CUR,S);
+  if(view)return renderView();
+  const p=cur();
+  if(S.phase==='intro'){
+    const done=store.get(SK+today());
+    const played=done&&!S.practice;
+    g.innerHTML=`<div class="top"><span>${esc(label())}</span><span>${esc(dayLabel(S.date))}</span></div>
+      <h2 class="q">${played?`You scored ${done.total} and ${reached(done.total)}.`:S.practice?'Practice round: seven random prompts.':"Today's seven prompts are ready."}</h2>
+      ${streakHTML()}
+      ${played?'<p class="hint">Come back tomorrow for a new game, or play a day you missed from the archive.</p>':RULES}
+      <div class="row">${played?'<button id="prac">Practice round</button><button class="ghost" id="seeday">See today\'s results</button>':'<button id="go">Tip off</button>'}${navHTML()}</div>`;
+    bindNav();
+    $('go')&&($('go').onclick=()=>{S.phase='ask';S.left=SEC;S.tries=[];render()});
+    $('prac')&&($('prac').onclick=()=>{S=fresh(true);S.phase='ask';render()});
+    $('seeday')&&($('seeday').onclick=()=>{S={...done.state,items:done.items,phase:'done'};render()});
+    return;
+  }
+  if(S.phase==='ask'){
+    S.tries??=[];
+    g.innerHTML=`<div class="top"><span>Question<b>${S.idx+1}/${N}</b></span><span class="clock" id="clock">${Math.ceil(S.left)}</span><span style="text-align:right">Score<b>${score()}</b></span></div>
+      ${runHTML(score())}
+      <h2 class="q">${esc(p.q)}</h2><p class="hint">${p.a.length} correct answers. Keep shooting until one counts.</p>
+      <form id="f"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your answer" aria-label="Your answer"><button>Shoot</button></form>
+      <p class="fix" id="fix" hidden></p><p class="tries" id="tries" hidden></p>
+      <div class="row"><button type="button" class="ghost" id="pass">Pass</button></div>`;
+    const box=$('ans'),fix=$('fix'),tries=$('tries');
+    const showTries=()=>{tries.hidden=!S.tries.length;tries.textContent='Missed: '+S.tries.join(' · ')};
+    showTries();
+    // A miss doesn't end the turn: say so, keep the clock running, and let the player shoot again.
+    const miss=v=>{
+      const k=key(v);
+      if(!S.tries.some(t=>key(t)===k)){S.tries.push(v);store.set(CUR,S)}
+      fix.className='fix miss';fix.textContent=p.nk[k]?`Not on the list. ${p.nk[k]}`:`“${v}” isn't on the list. Shoot again.`;fix.hidden=false;
+      showTries();box.select();
+      box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake');
+    };
+    const shoot=v=>match(p,v)>=0?submit(v):miss(v);
+    // First Shoot fixes a typo in the box; the next Shoot submits. Undo keeps the player's spelling.
+    let checked=false;
+    box.oninput=()=>{checked=false;fix.hidden=true};
+    $('f').onsubmit=e=>{
+      e.preventDefault();const v=box.value.trim();if(!v)return;
+      const s=checked?null:suggest(v);checked=true;
+      if(!s)return shoot(v);
+      box.value=s;box.select();
+      fix.className='fix';fix.innerHTML=`Corrected “${esc(v)}” to <b>${esc(s)}</b>. Press Shoot to submit it. <button type="button" class="link" id="undo">Undo</button>`;
+      fix.hidden=false;
+      $('undo').onclick=()=>{box.value=v;fix.textContent='Kept your spelling. Press Shoot to submit it.';box.focus()};
+    };
+    $('pass').onclick=()=>submit('');
+    box.focus({preventScroll:true});
+    timer=setInterval(tick,100);
+    return;
+  }
+  if(S.phase==='reveal'){
+    const r=S.res[S.idx],name=p.a[r.i]?.[0];
+    const {C,c,s:sh}=shares(p),n=c[name]||0,sm=Math.max(...sh);
+    const count=C?`${n} of ${C} player${C>1?'s':''} today (${fmt(n/C*100)}) gave this answer.`:'No one else has answered this prompt today, so its points come from estimates.';
+    const tried=r.tries?.length?`You tried ${r.tries.map(esc).join(', ')}.`:'';
+    const head=r.i<0
+      ?`<p class="verdict miss">${r.raw===null?'Shot clock violation.':'Passed.'}</p><p class="note">${tried||'No points on this one.'}</p>`
+      :tripHTML(name,r.pts-(r.pick?BONUS:0),r.pts,r.pick,name===p.sleeper);
+    const tag=i=>p.a[i][0]===p.pick?'<b class="tag">Cinderella pick</b>':p.a[i][0]===p.sleeper?'<b class="tag">Sleeper pick</b>':'';
+    const rows=p.a.map((x,i)=>i).sort((a,b)=>sh[b]-sh[a]).map(i=>`<div class="bar${i===r.i?' you':''}"><span><i style="width:0" data-w="${(sh[i]/sm*100).toFixed(1)}%"></i><em>${esc(p.a[i][0])}${tag(i)}</em></span><small>${ptsFor(p,i)} pts</small></div>`).join('');
+    g.innerHTML=`<div class="top"><span>Question<b>${S.idx+1}/${N}</b></span><span style="text-align:right">Score<b>${score()}</b></span></div>
+      ${runHTML(score())}
+      <h2 class="q">${esc(p.q)}</h2>${head}<div class="after${r.i<0?" in":""}" id="after">${r.i>=0?`<p class="note">${count}</p>`:""}<div class="list">${rows}</div></div>
+      <div class="row"><button id="next">${S.idx+1<N?'Next prompt':'Final score'}</button></div>`;
+    $('next').onclick=()=>{if(S.idx+1<N){S.idx++;S.left=SEC;S.tries=[];S.phase='ask'}else{S.phase='done';if(!S.practice&&!store.get(SK+S.date))store.set(SK+S.date,{total:score(),state:S,archive:!!S.archive,items:itemsOf(S)})}render()};
+    $('next').focus({preventScroll:true});
+    // Answer bars grow in one after another, most popular first, once the shot card is up.
+    if(r.i>=0)trip(r.pts-(r.pick?BONUS:0),r.pts);else growBars();
+    return;
+  }
+  const t=score();
+  // Read each answer from the saved record if its prompt has been edited or retired since.
+  const sum=S.res.map((r,k)=>{const q=BY[S.order[k]],it=S.items?.[k];const qt=q?q.q:it?.q||'A retired prompt',an=q&&r.i>=0?q.a[r.i][0]:it?.ans;
+    return`<div><span>${esc(qt)}<small>${r.i>=0?esc(an||'')+(r.pick?' · Cinderella pick':''):r.raw===null?'Out of time':'Passed'}</small></span><b>${r.pts}</b></div>`}).join('');
+  const isDaily=!S.practice&&!S.archive;
+  g.innerHTML=`<div class="top"><span>${esc(label())}</span><span>${esc(dayLabel(S.date))}</span></div>
+    <p class="big">${t}</p><p class="verdict hit">${stage(t)===RUN.length-1?'Champion. You cut down the nets.':`You ${reached(t)}.`}</p>
+    ${runHTML(t)}
+    ${isDaily?streakHTML():''}
+    <div class="sum">${sum}</div>
+    <div class="row"><button id="copy">${navigator.share&&matchMedia('(pointer:coarse)').matches?'Share result':'Copy result'}</button>${isDaily?'<button class="ghost" id="again">Practice round</button>':'<button class="ghost" id="today">Today\'s game</button>'}${navHTML()}<span class="note" id="cmsg"></span></div>`;
+  bindNav();
+  $('today')&&($('today').onclick=toToday);
+  $('copy').onclick=async()=>{
+    const sq=S.res.map(r=>r.i<0?'⬛':r.pick?'👠':r.pts>=70?'🟧':r.pts>=40?'🟨':'⬜').join('');
+    const head=S.practice?'Cinderillion practice':`Cinderillion ${gameNo(S.date)?'#'+gameNo(S.date):S.date}`;
+    const st=isDaily?streaks(records()).cur:0;
+    const text=`${head} · ${t} pts · ${RUN[stage(t)][0]}${st>=2?` · 🔥${st}`:''}\n${sq}\n${siteUrl()}`;
+    // Phones open the share sheet (Messages, group chats); computers copy to the clipboard.
+    if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text});return}catch(e){if(e.name==='AbortError')return}}
+    try{await navigator.clipboard.writeText(text);$('cmsg').textContent='Copied. Paste it in your group chat.'}catch(e){$('cmsg').textContent='Copy was blocked here.'}};
+  $('again')&&($('again').onclick=()=>{S=fresh(true);S.phase='ask';render()});
+}
+
+function submit(raw){
+  if(S.phase!=='ask')return;
+  stop();
+  const p=cur();
+  const i=raw?match(p,raw):-1;
+  S.res[S.idx]={raw,i,pts:i>=0?ptsFor(p,i):0,pick:isPick(p,i),tries:[...(S.tries||[])]};
+  S.phase='reveal';render();
+  if(i>=0)save(p,p.a[i][0]);
+}
+
+fetch('prompts.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(async d=>{
+  const raw=(d.prompts||[]).filter(p=>p&&p.id&&p.q);
+  expandPools(raw,await loadPools(raw));
+  P=raw.filter(p=>p&&p.id&&p.q&&Array.isArray(p.a)&&p.a.length);P.forEach(prep);buildSpell();
+  BY=Object.fromEntries(P.map(p=>[p.id,p]));SCHED=d.schedule||{};
+  if(P.length<N)throw new Error('prompts.json needs at least '+N+' prompts');
+  const was=store.get(CUR);
+  // After a reload, pick up today's game where it was, or an archive game that isn't finished.
+  S=was&&was.phase!=='intro'&&was.order?.every(id=>BY[id])&&(was.date===today()&&!was.archive||was.archive&&!store.get(SK+was.date))?was:fresh(false);
+  stat();render();loadTally(S.date);
+}).catch(e=>{
+  g.innerHTML=`<h2 class="q">The prompts didn't load.</h2><p class="hint">${location.protocol==='file:'?'Open this page through a local server, such as VS Code\'s Live Server, not as a file. The README explains how.':'Check that prompts.json is valid. Open check.html to find the problem.'}</p><p class="note">${esc(e.message||e)}</p>`;
+});
+}
+</script>
+</body>
+</html>

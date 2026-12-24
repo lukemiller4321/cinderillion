@@ -1,0 +1,382 @@
+Boston College|2011|0|Reggie Jackson
+Boston College|2011|12|Joe Trapani
+Boston College|2011|11|Corey Raji
+Boston College|2011|5|Biko Paris
+Boston College|2011|52|Josh Southern
+Boston College|2011|31|Danny Rubin
+Boston College|2011|1|Gabriel Moton
+Boston College|2011|30|Dallas Elmore
+Boston College|2011|22|John Cahill
+Boston College|2011|55|Cortney Dunn
+Boston College|2011|25|Peter Rehnquist
+Boston College|2011|24|Chris Kowalski
+Boston College|2011|14|Nick Mosakowski
+Boston College|2012|12|Ryan Anderson
+Boston College|2012|21|Matt Humphrey
+Boston College|2012|24|Dennis Clifford
+Boston College|2012|20|Lonnie Jackson
+Boston College|2012|3|Jordan Daniels
+Boston College|2012|33|Patrick Heckmann
+Boston College|2012|1|Gabriel Moton
+Boston College|2012|5|Kyle Caudill
+Boston College|2012|22|John Cahill
+Boston College|2012|4|Eddie Odio
+Boston College|2012|31|Danny Rubin
+Boston College|2012|2|Deirunas Visockas
+Boston College|2012|11|Ryan Kilcullen
+Boston College|2012|0|Salah Abdo
+Boston College|2012|13|John Cain Carney
+Boston College|2012|25|Peter Rehnquist
+Boston College|2013|21|Olivier Hanlan
+Boston College|2013|12|Ryan Anderson
+Boston College|2013|25|Joe Rahon
+Boston College|2013|20|Lonnie Jackson
+Boston College|2013|33|Patrick Heckmann
+Boston College|2013|4|Eddie Odio
+Boston College|2013|24|Dennis Clifford
+Boston College|2013|15|Andrew Van Nest
+Boston College|2013|31|Danny Rubin
+Boston College|2013|5|Kyle Caudill
+Boston College|2013|14|Drew Jacobs
+Boston College|2013|13|John Cain Carney
+Boston College|2013|1|Steve Perpiglia
+Boston College|2014|21|Olivier Hanlan
+Boston College|2014|12|Ryan Anderson
+Boston College|2014|25|Joe Rahon
+Boston College|2014|20|Lonnie Jackson
+Boston College|2014|33|Patrick Heckmann
+Boston College|2014|4|Eddie Odio
+Boston College|2014|0|Garland Owens
+Boston College|2014|23|Alex Dragicevich
+Boston College|2014|11|Will Magarity
+Boston College|2014|5|Kyle Caudill
+Boston College|2014|31|Danny Rubin
+Boston College|2014|24|Dennis Clifford
+Boston College|2014|15|Sam Donahue
+Boston College|2014|13|John Cain Carney
+Boston College|2014|1|Steve Perpiglia
+Boston College|2014|14|Drew Jacobs
+Boston College|2015|21|Olivier Hanlan
+Boston College|2015|22|Aaron Brown
+Boston College|2015|33|Patrick Heckmann
+Boston College|2015|1|Dimitri Batten
+Boston College|2015|24|Dennis Clifford
+Boston College|2015|0|Garland Owens
+Boston College|2015|11|Will Magarity
+Boston College|2015|4|Eddie Odio
+Boston College|2015|13|John Cain Carney
+Boston College|2015|23|Alex Dragicevich
+Boston College|2015|15|Sam Donahue
+Boston College|2015|10|Steve Perpiglia
+Boston College|2015|5|Kyle Caudill
+Boston College|2015|20|Lonnie Jackson
+Boston College|2016|1|Jerome Robinson
+Boston College|2016|2|Darryl Hicks
+Boston College|2016|3|Eli Carter
+Boston College|2016|4|Idy Diallo
+Boston College|2016|5|Garland Owens
+Boston College|2016|10|Ervins Meznieks
+Boston College|2016|11|A.J. Turner
+Boston College|2016|12|Johncarlos Reyes
+Boston College|2016|20|Steve Perpiglia
+Boston College|2016|21|Aser Ghebremichael
+Boston College|2016|22|Matt Milon
+Boston College|2016|24|Dennis Clifford
+Boston College|2016|25|Gordon Gehan
+Boston College|2016|55|Sammy Barnes-Thompkins
+Boston College|2017|0|Ky Bowman
+Boston College|2017|1|Jerome Robinson
+Boston College|2017|2|Connar Tava
+Boston College|2017|3|Ty Graves
+Boston College|2017|5|Garland Owens
+Boston College|2017|10|Ervins Meznieks
+Boston College|2017|11|A.J. Turner
+Boston College|2017|12|Johncarlos Reyes
+Boston College|2017|14|Aser Ghebremichael
+Boston College|2017|15|Mo Jeffers
+Boston College|2017|20|Gordon Gehan
+Boston College|2017|21|Nik Popovic
+Boston College|2017|22|Matt DiLuccio
+Boston College|2017|23|Mike Sagay
+Boston College|2017|25|Jordan Chatman
+Boston College|2018|0|Ky Bowman
+Boston College|2018|1|Jerome Robinson
+Boston College|2018|2|Avery Wilson
+Boston College|2018|3|Mike Sagay
+Boston College|2018|10|Ervins Meznieks
+Boston College|2018|11|Vin Baker Jr.
+Boston College|2018|12|Johncarlos Reyes
+Boston College|2018|13|Luka Kraljević
+Boston College|2018|20|Gordon Gehan
+Boston College|2018|21|Nik Popovic
+Boston College|2018|22|Matt DiLuccio
+Boston College|2018|23|Deontae Hawkins
+Boston College|2018|25|Jordan Chatman
+Boston College|2018|41|Steffon Mitchell
+Boston College|2019|0|Ky Bowman
+Boston College|2019|1|Jairus Hamilton
+Boston College|2019|2|Avery Wilson
+Boston College|2019|3|Jared Hamilton
+Boston College|2019|4|Chris Herren Jr.
+Boston College|2019|5|Wynston Tabbs
+Boston College|2019|10|Ervins Meznieks
+Boston College|2019|11|Vin Baker Jr.
+Boston College|2019|12|Johncarlos Reyes
+Boston College|2019|13|Luka Kraljević
+Boston College|2019|20|Gordon Gehan
+Boston College|2019|21|Nik Popovic
+Boston College|2019|22|Matt DiLuccio
+Boston College|2019|24|Will Jackowitz
+Boston College|2019|25|Jordan Chatman
+Boston College|2019|30|Sam Holtze
+Boston College|2019|41|Steffon Mitchell
+Boston College|2019|55|Mac Bohuny
+Boston College|2020|0|C.J. Felder
+Boston College|2020|1|Jairus Hamilton
+Boston College|2020|2|Julian Rishwain
+Boston College|2020|3|Jared Hamilton
+Boston College|2020|4|Makai Ashton-Langford
+Boston College|2020|5|Jay Heath
+Boston College|2020|10|Wynston Tabbs
+Boston College|2020|11|Derryck Thornton
+Boston College|2020|13|Luka Kraljević
+Boston College|2020|14|Kamari Williams
+Boston College|2020|21|Nik Popovic
+Boston College|2020|22|Matt DiLuccio
+Boston College|2020|23|Andrew Kenny
+Boston College|2020|24|Chris Herren Jr.
+Boston College|2020|25|Jonathan Noel
+Boston College|2020|30|Sam Holtze
+Boston College|2020|41|Steffon Mitchell
+California|2011|0|Nigel Carter
+California|2011|2|Jorge Gutierrez
+California|2011|10|Markhuri Sanders-Frison
+California|2011|12|Brandon Smith
+California|2011|13|Justin Cobbs
+California|2011|15|Bak Bak
+California|2011|22|Harper Kamp
+California|2011|23|Allen Crabbe
+California|2011|25|Richard Solomon
+California|2011|31|Emerson Murray
+California|2011|34|Robert Thurman
+California|2012|1|Justin Cobbs
+California|2012|2|Jorge Gutierrez
+California|2012|3|Richard Solomon
+California|2012|10|Alex Rossi
+California|2012|12|Brandon Smith
+California|2012|13|Raffi Chalian
+California|2012|14|Christian Behrens
+California|2012|15|Bak Bak
+California|2012|20|Rob Filley
+California|2012|21|Jeff Powers
+California|2012|22|Harper Kamp
+California|2012|23|Allen Crabbe
+California|2012|24|Ricky Kreklow
+California|2012|31|Emerson Murray
+California|2012|34|Robert Thurman
+California|2012|45|David Kravish
+California|2013|1|Justin Cobbs
+California|2013|3|Tyrone Wallace
+California|2013|10|Garrett Galvin
+California|2013|12|Brandon Smith
+California|2013|14|Christian Behrens
+California|2013|15|Bak Bak
+California|2013|20|Kahlil Johnson
+California|2013|21|Jeff Powers
+California|2013|22|Kaileb Rodriguez
+California|2013|23|Allen Crabbe
+California|2013|24|Ricky Kreklow
+California|2013|34|Robert Thurman
+California|2013|35|Richard Solomon
+California|2013|41|Geoffrey Frid
+California|2013|45|David Kravish
+California|2014|1|Justin Cobbs
+California|2014|2|Sam Singer
+California|2014|3|Tyrone Wallace
+California|2014|10|Garrett Galvin
+California|2014|12|Roger Moute a Bidias
+California|2014|14|Christian Behrens
+California|2014|15|Jordan Mathews
+California|2014|21|Jeff Powers
+California|2014|23|Jabari Bird
+California|2014|24|Ricky Kreklow
+California|2014|35|Richard Solomon
+California|2014|44|Kameron Rooks
+California|2014|45|David Kravish
+Duke|2011|2|Nolan Smith
+Duke|2011|12|Kyle Singler
+Duke|2011|30|Seth Curry
+Duke|2011|34|Andre Dawkins
+Duke|2011|5|Mason Plumlee
+Duke|2011|34|Ryan Kelly
+Duke|2011|1|Kyrie Irving
+Duke|2011|21|Miles Plumlee
+Duke|2011|3|Tyler Thornton
+Duke|2011|15|Josh Hairston
+Duke|2011|53|Casey Peters
+Duke|2011|52|Todd Zafirovski
+Duke|2012|0|Austin Rivers
+Duke|2012|30|Seth Curry
+Duke|2012|5|Mason Plumlee
+Duke|2012|34|Ryan Kelly
+Duke|2012|34|Andre Dawkins
+Duke|2012|21|Miles Plumlee
+Duke|2012|2|Quinn Cook
+Duke|2012|3|Tyler Thornton
+Duke|2012|15|Josh Hairston
+Duke|2012|0|Michael Gbinije
+Duke|2012|52|Todd Zafirovski
+Duke|2013|5|Mason Plumlee
+Duke|2013|30|Seth Curry
+Duke|2013|2|Quinn Cook
+Duke|2013|14|Rasheed Sulaimon
+Duke|2013|34|Ryan Kelly
+Duke|2013|3|Tyler Thornton
+Duke|2013|21|Amile Jefferson
+Duke|2013|15|Josh Hairston
+Duke|2013|12|Alex Murphy
+Duke|2013|52|Todd Zafirovski
+Duke|2013|40|Marshall Plumlee
+Duke|2014|1|Jabari Parker
+Duke|2014|5|Rodney Hood
+Duke|2014|2|Quinn Cook
+Duke|2014|14|Rasheed Sulaimon
+Duke|2014|34|Andre Dawkins
+Duke|2014|21|Amile Jefferson
+Duke|2014|3|Tyler Thornton
+Duke|2014|13|Matt Jones
+Duke|2014|15|Josh Hairston
+Duke|2014|40|Marshall Plumlee
+Duke|2014|20|Semi Ojeleye
+Duke|2014|12|Alex Murphy
+Duke|2014|45|Nick Pagliuca
+Duke|2014|52|Todd Zafirovski
+Duke|2015|15|Jahlil Okafor
+Duke|2015|2|Quinn Cook
+Duke|2015|12|Justise Winslow
+Duke|2015|5|Tyus Jones
+Duke|2015|21|Amile Jefferson
+Duke|2015|13|Matt Jones
+Duke|2015|3|Grayson Allen
+Duke|2015|14|Rasheed Sulaimon
+Duke|2015|40|Marshall Plumlee
+Duke|2015|30|Semi Ojeleye
+Duke|2015|45|Nick Pagliuca
+Duke|2015|42|Sean Kelly
+Duke|2016|3|Grayson Allen
+Duke|2016|14|Brandon Ingram
+Duke|2016|5|Luke Kennard
+Duke|2016|13|Matt Jones
+Duke|2016|40|Marshall Plumlee
+Duke|2016|12|Derryck Thornton
+Duke|2016|21|Amile Jefferson
+Duke|2016|2|Chase Jeter
+Duke|2016|34|Sean Obi
+Duke|2016|30|Antonio Vrankovic
+Duke|2016|53|Brennan Besser
+Duke|2016|45|Nick Pagliuca
+Duke|2017|0|Jayson Tatum
+Duke|2017|1|Harry Giles
+Duke|2017|2|Chase Jeter
+Duke|2017|3|Grayson Allen
+Duke|2017|5|Luke Kennard
+Duke|2017|12|Javin DeLaurier
+Duke|2017|13|Matt Jones
+Duke|2017|15|Frank Jackson
+Duke|2017|20|Marques Bolden
+Duke|2017|21|Amile Jefferson
+Duke|2017|30|Antonio Vrankovic
+Duke|2017|34|Sean Obi
+Duke|2017|41|Jack White
+Duke|2017|45|Nick Pagliuca
+Duke|2017|50|Justin Robinson
+Duke|2017|53|Brennan Besser
+Duke|2018|1|Trevon Duval
+Duke|2018|2|Gary Trent Jr.
+Duke|2018|3|Grayson Allen
+Duke|2018|5|Jordan Tucker
+Duke|2018|12|Javin DeLaurier
+Duke|2018|14|Jordan Goldwire
+Duke|2018|15|Alex O'Connell
+Duke|2018|20|Marques Bolden
+Duke|2018|30|Antonio Vrankovic
+Duke|2018|34|Wendell Carter Jr.
+Duke|2018|35|Marvin Bagley III
+Duke|2018|41|Jack White
+Duke|2018|50|Justin Robinson
+Duke|2018|51|Mike Buckmire
+Duke|2018|53|Brennan Besser
+Duke|2019|1|Zion Williamson
+Duke|2019|2|Cam Reddish
+Duke|2019|3|Tre Jones
+Duke|2019|5|RJ Barrett
+Duke|2019|12|Javin DeLaurier
+Duke|2019|13|Joey Baker
+Duke|2019|14|Jordan Goldwire
+Duke|2019|15|Alex O'Connell
+Duke|2019|20|Marques Bolden
+Duke|2019|30|Antonio Vrankovic
+Duke|2019|41|Jack White
+Duke|2019|50|Justin Robinson
+Duke|2019|51|Mike Buckmire
+Duke|2019|53|Brennan Besser
+Duke|2020|50|Justin Robinson
+Duke|2020|12|Javin DeLaurier
+Duke|2020|41|Jack White
+Duke|2020|15|Alex O'Connell
+Duke|2020|14|Jordan Goldwire
+Duke|2020|51|Mike Buckmire
+Duke|2020|3|Tre Jones
+Duke|2020|13|Joey Baker
+Duke|2020|0|Wendell Moore Jr.
+Duke|2020|1|Vernon Carey Jr.
+Duke|2020|21|Matthew Hurt
+Duke|2020|2|Cassius Stanley
+Duke|2020|30|Michael Savarino
+Duke|2020|45|Keenan Worthington
+Florida State|2011|0|Pierre Jordan
+Florida State|2011|1|Xavier Gibson
+Florida State|2011|2|A.J. Yawn
+Florida State|2011|3|Luke Loucks
+Florida State|2011|4|Deividas Dulkys
+Florida State|2011|5|Bernard James
+Florida State|2011|10|Okaro White
+Florida State|2011|15|Terrance Shannon
+Florida State|2011|20|Rafael Portuondo
+Florida State|2011|21|Michael Snaer
+Florida State|2011|22|Derwin Kitchen
+Florida State|2011|24|Andrew Rutledge
+Florida State|2011|30|Ian Miller
+Florida State|2011|31|Chris Singleton
+Florida State|2011|33|Joey Moreau
+Florida State|2011|50|Jon Kreft
+Florida State|2012|1|Xavier Gibson
+Florida State|2012|3|Luke Loucks
+Florida State|2012|4|Deividas Dulkys
+Florida State|2012|5|Bernard James
+Florida State|2012|10|Okaro White
+Florida State|2012|11|Kiel Turpin
+Florida State|2012|12|Jeff Peterson
+Florida State|2012|15|Terrance Shannon
+Florida State|2012|20|Rafael Portuondo
+Florida State|2012|21|Michael Snaer
+Florida State|2012|24|Antwan Space
+Florida State|2012|30|Ian Miller
+Florida State|2012|31|Terry Whisnant II
+Florida State|2012|33|Joey Moreau
+Florida State|2012|50|Jon Kreft
+Florida State|2013|1|Devon Bookert
+Florida State|2013|2|Terrance Shannon
+Florida State|2013|5|Montay Brandon
+Florida State|2013|10|Okaro White
+Florida State|2013|11|Kiel Turpin
+Florida State|2013|14|Robert Gilchrist
+Florida State|2013|15|Boris Bojanovsky
+Florida State|2013|20|Rafael Portuondo
+Florida State|2013|21|Michael Snaer
+Florida State|2013|25|Aaron Thomas
+Florida State|2013|30|Ian Miller
+Florida State|2013|31|Terry Whisnant II
+Florida State|2013|33|Joey Moreau
+Florida State|2013|35|Joell Hopkins
+Florida State|2013|50|Michael Ojo
