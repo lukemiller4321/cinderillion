@@ -17,6 +17,8 @@ create index if not exists answers_day_idx on public.answers (played_on, prompt_
 -- Row level security: visitors may add answers for about today, and nothing else.
 -- They cannot read, change or delete rows, so device ids stay private.
 alter table public.answers enable row level security;
+revoke all on public.answers from anon, authenticated;
+grant insert on public.answers to anon, authenticated;
 
 drop policy if exists "players add answers" on public.answers;
 create policy "players add answers" on public.answers

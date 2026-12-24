@@ -8,6 +8,6 @@ window.CINDERILLION = {
   // Your site's address once it's live (for example "https://cinderillion.com/"). Shared results link here.
   // Leave it empty to link to whatever address the page was opened from.
   siteUrl: "https://lukemiller4321.github.io/cinderillion/",
-  supabaseUrl: "",
-  supabaseAnonKey: ""
+  supabaseUrl: "https://drvstlnjymctbmwrkpsm.supabase.co",
+  supabaseAnonKey: "sb_publishable_Ytp1hCE5HS9hhXYx9cTy0Q_RqIkWZvN"
 };

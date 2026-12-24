@@ -245,7 +245,9 @@ async function loadTally(date){
 }
 async function save(p,name){
   if(!API||S.practice||S.archive)return; // archive answers don't change that day's rarity
-  try{await fetch(API+'/answers?on_conflict=played_on,prompt_id,device_id',{method:'POST',headers:{...H,Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({played_on:S.date,prompt_id:p.id,answer:name,device_id:device})})}catch(e){}
+  // A plain insert: a repeat answer from the same device is refused by the table's unique rule (409), which is fine.
+  // (Skipping duplicates with on_conflict would need read access to the table, which visitors don't get.)
+  try{await fetch(API+'/answers',{method:'POST',headers:{...H,Prefer:'return=minimal'},body:JSON.stringify({played_on:S.date,prompt_id:p.id,answer:name,device_id:device})})}catch(e){}
   loadTally(S.date);
 }
 const st=$('stat');
